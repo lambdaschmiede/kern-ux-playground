@@ -1,0 +1,6 @@
+# dependencies (npm install restores them)
+node_modules/
+
+# logs and OS files
+npm-debug.log*
+.DS_Store

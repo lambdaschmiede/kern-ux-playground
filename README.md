@@ -23,3 +23,7 @@ Class-less markup conventions: `<body class="kern">`; semantic elements (`articl
 **Lean variant** (`kern-lean.css`, pages in `dist/pages/lean/`): class-less plus CSS that replaces markup — type icons of alerts/badges/error messages as `::before` from `data-type`, cards without wrapper `<div>`s, `<p>` as button group, page `<header>`/`<footer>` styled by position, numeric table columns declared once (`<table data-numeric="3 4">`). Overrides live in `LEAN_MAP` in the converter and `scripts/lean-extras.css`.
 
 Not converted: task list, summary, dropdown, Kopfzeile, loader, input group, grid/utility classes.
+
+## License
+
+[EUPL-1.2](LICENSE), the same licence as KERN UX (`@kern-ux/native`), from which the generated stylesheets are derived.
