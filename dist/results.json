@@ -1,0 +1,96 @@
+{
+  "generated": "2026-12-02T12:50:05.374Z",
+  "css": {
+    "bem": {
+      "raw": 345185,
+      "gzip": 35555,
+      "brotli": 22997
+    },
+    "bemSubset": {
+      "raw": 197513,
+      "gzip": 21996,
+      "brotli": 16997
+    },
+    "classless": {
+      "raw": 210912,
+      "gzip": 22652,
+      "brotli": 17463
+    },
+    "lean": {
+      "raw": 214753,
+      "gzip": 22985,
+      "brotli": 17716
+    }
+  },
+  "pages": {
+    "short": {
+      "bem": {
+        "raw": 3185,
+        "gzip": 1119,
+        "brotli": 916,
+        "classAttrChars": 812,
+        "dataAttrChars": 0
+      },
+      "classless": {
+        "raw": 2597,
+        "gzip": 1048,
+        "brotli": 857,
+        "classAttrChars": 13,
+        "dataAttrChars": 149
+      },
+      "lean": {
+        "raw": 2334,
+        "gzip": 1002,
+        "brotli": 817,
+        "classAttrChars": 13,
+        "dataAttrChars": 102
+      }
+    },
+    "medium": {
+      "bem": {
+        "raw": 13879,
+        "gzip": 2359,
+        "brotli": 2006,
+        "classAttrChars": 4547,
+        "dataAttrChars": 0
+      },
+      "classless": {
+        "raw": 9206,
+        "gzip": 2033,
+        "brotli": 1717,
+        "classAttrChars": 13,
+        "dataAttrChars": 417
+      },
+      "lean": {
+        "raw": 7652,
+        "gzip": 1933,
+        "brotli": 1635,
+        "classAttrChars": 13,
+        "dataAttrChars": 236
+      }
+    },
+    "long": {
+      "bem": {
+        "raw": 53542,
+        "gzip": 4307,
+        "brotli": 3585,
+        "classAttrChars": 17230,
+        "dataAttrChars": 0
+      },
+      "classless": {
+        "raw": 38237,
+        "gzip": 3648,
+        "brotli": 3103,
+        "classAttrChars": 13,
+        "dataAttrChars": 2264
+      },
+      "lean": {
+        "raw": 33684,
+        "gzip": 3484,
+        "brotli": 2976,
+        "classAttrChars": 13,
+        "dataAttrChars": 1344
+      }
+    }
+  }
+}

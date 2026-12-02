@@ -1,0 +1,29 @@
+{
+  "name": "kern-ux-playground",
+  "version": "1.0.0",
+  "description": "KERN UX: BEM vs class-less size comparison",
+  "main": "index.js",
+  "scripts": {
+    "convert": "node scripts/convert-classless.mjs dist",
+    "pages": "node scripts/build-pages.mjs dist && cp -r node_modules/@kern-ux/native/dist/fonts dist/",
+    "measure": "node scripts/measure.mjs dist",
+    "report": "node scripts/build-report.mjs dist",
+    "screenshots": "node scripts/screenshot.mjs dist",
+    "build": "npm run convert && npm run pages && npm run measure && npm run report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@kern-ux/native": "^2.9.0",
+    "sass": "^1.108.2"
+  },
+  "devDependencies": {
+    "lightningcss": "^1.33.0",
+    "playwright-core": "1.58",
+    "postcss": "^8.5.34",
+    "postcss-selector-parser": "^7.2.1",
+    "prettier": "^3.10.1"
+  },
+  "type": "module"
+}

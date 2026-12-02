@@ -1,0 +1,7 @@
+/* Lean variant: CSS that replaces markup. Appended after classless-extras.css. */
+/* type icons are pseudo-elements (mask + colour come from the converted icon rules) */
+.kern :is(div[role][data-type] > header, mark[data-type], p[role="alert"])::before { content: ""; flex: none; }
+/* page header/footer carry the container padding themselves (no inner <div>) */
+.kern :is(body > header, body > footer) { padding-inline: max(1rem, (100% - 1600px) / 2); }
+/* a paragraph of buttons is a button group, not body text */
+.kern p:has(> :is(button, a[data-button])) { padding: 0; }

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KERN BEM vs class-less</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: an engineering comparison, read like a newspaper graphics desk
+   IDEA a KERN UX page itself: Fira Sans, KERN action blue, the plain government-form discipline
+   PICTURE per-user transfer as page views grow: three lines, CSS as the fixed start, HTML as the slope, break-even marked
+   COLOUR white / near-black ink, KERN blue for UI, series blue (BEM), orange (class-less), aqua (lean) from the validated palette
+   TYPE Fira Sans 600 titles + Fira Sans 400 text
+   LAYOUT title + finding across the top; controls left, result + chart right; tables below. Phone: title, result, chart, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141f);--ink:light-dark(#131525,#eceef6);--mute:light-dark(#4a4f6a,#a7adc6);--rule:light-dark(#d6d9e5,#2e3247);--panel:light-dark(#f3f4f8,#1a1d2c);--act:light-dark(#1a3da5,#8fa8ff);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--good:light-dark(#007155,#3fc59b);--bad:light-dark(#c31c13,#ff7b70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:600;margin:0 0 12px;text-wrap:balance;max-width:32ch}
+h2{font-size:22px;line-height:1.2;font-weight:600;margin:0 0 12px}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:18px;color:var(--mute)}
+.top{border-bottom:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+form{background:var(--panel);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:16px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+input,select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:0;border-bottom:2px solid var(--ink);border-radius:4px 4px 0 0;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mix label{font-weight:400;font-size:13px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:4px;border:2px solid var(--act);background:transparent;color:var(--act);cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--act) 10%,transparent)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px 24px;margin-bottom:16px}
+.kpi b{display:block;font-size:clamp(30px,4vw,46px);font-weight:600;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{display:block;font-size:14px;color:var(--mute)}
+.kpi em{font-style:normal;font-weight:600;color:var(--ink)}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin:4px 0 8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.fig{position:relative;height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Fira Sans",system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:6px 10px;font-size:13px;box-shadow:0 2px 8px rgb(0 0 0/.12);white-space:nowrap;display:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+code{font-size:14px;overflow-wrap:anywhere;background:var(--panel);padding:1px 4px;border-radius:3px}
+ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.grid,.two{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Class-less KERN sends 6–14 % less HTML; letting the CSS replace markup gets it to 11–18.5 %</h1>
+<p class="lede">KERN UX 2.9.0 (BEM) against two variants converted from the same SCSS: <b>class-less</b> (semantic elements instead of classes, same structure) and <b>lean</b> (class-less, plus CSS that makes wrapper elements, icon spans and per-cell attributes unnecessary). Same content, near-identical rendering. Sizes are measured; traffic is modelled from your inputs.</p>
+</div></header>
+
+<main class="band"><div class="wrap grid">
+<form id="f" autocomplete="off">
+  <div><label for="users">Users (x)</label><input id="users" type="number" min="1" step="1" value="10000"></div>
+  <div><label for="views">Page views per user (n)</label>
+    <div class="row2"><input id="views" type="number" min="0" step="any" value="2"><select id="unit" aria-label="per"><option value="1">per minute</option><option value="60" selected>per hour</option><option value="1440">per day</option></select></div>
+    <div class="hint">Every user makes n page views per chosen unit.</div></div>
+  <div><label for="period">Active time per user and day</label><select id="period"><option value="60">1 hour</option><option value="240" selected>4 hours</option><option value="480">8 hours</option><option value="1440">24 hours</option></select>
+    <div class="hint">Caps the daily views: n × active time.</div></div>
+  <div><label>Page mix (%)</label><div class="mix">
+    <div><label for="mS">Short</label><input id="mS" type="number" min="0" value="30"></div>
+    <div><label for="mM">Medium</label><input id="mM" type="number" min="0" value="50"></div>
+    <div><label for="mL">Long</label><input id="mL" type="number" min="0" value="20"></div></div></div>
+  <div><label for="comp">Compression</label><select id="comp"><option value="brotli" selected>Brotli 11</option><option value="gzip">gzip 9</option><option value="raw">None</option></select></div>
+  <div><label for="cache">CSS download</label><select id="cache"><option value="1440" selected>Once per user and day</option><option value="10080">Once per user and week</option><option value="0">Every page view (no cache)</option></select>
+    <div class="hint">Steady state: with a weekly cache, an average day carries a seventh of a download per user.</div></div>
+  <div><label for="base">BEM stylesheet</label><select id="base"><option value="bemSubset" selected>Only what class-less also covers</option><option value="bem">Full kern.css (with grid and utilities)</option></select>
+    <div class="hint">The first option is the like-for-like baseline.</div></div>
+  <button type="button" id="reset">Reset to defaults</button>
+</form>
+
+<section class="res" aria-live="polite">
+  <div class="kpis" id="kpis"></div>
+  <h2>Data per user over one day</h2>
+  <div class="legend" id="legend"></div>
+  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Cumulative data per user by page views, three variants"></svg><div class="tip" id="tip"></div></div>
+  <p class="small">The first view of the day includes that day's share of the stylesheet (all of it with a daily cache, a seventh with a weekly one); each further view adds the average HTML page. Hover for values.</p>
+  <h2 style="margin-top:20px">Traffic for x users</h2>
+  <div class="scroll"><table id="tt"><thead><tr><th>Window</th><th class="n">Page views</th><th class="n">BEM</th><th class="n">Class-less</th><th class="n">Lean</th></tr></thead><tbody></tbody></table></div>
+  <p class="small" style="margin-top:8px">Differences against BEM in brackets.</p>
+</section>
+</div></main>
+
+<section class="band top" style="border-top:1px solid var(--rule)"><div class="wrap two">
+<div>
+<h2>Measured file sizes</h2>
+<div class="scroll"><table id="st"><thead><tr><th>File</th><th class="n">Raw</th><th class="n">gzip</th><th class="n">Brotli</th></tr></thead><tbody></tbody></table></div>
+<p class="small" style="margin-top:8px">All stylesheets are minified with the same tool (Lightning CSS); pages are formatted with Prettier. Fonts are identical in every variant and left out.</p>
+</div>
+<div>
+<h2>What the numbers say</h2>
+<ul>
+<li><b>Class-less HTML:</b> dropping <code>class</code> attributes removes 19–34 % of the markup, but compression takes most of that back, because repeated class names are what gzip and Brotli handle best. On the wire: 6–14 %.</li>
+<li><b>Lean HTML:</b> markup the CSS can derive goes too: 27–45 % raw, 11–18.5 % on the wire. Most of the gain comes from cards without wrapper elements and from type icons drawn as <code>::before</code>.</li>
+<li><b>CSS:</b> class-less is 2.7 % and lean 4.2 % larger than the like-for-like BEM stylesheet (Brotli): semantic selectors are longer than <code>.kern-btn</code>, and lean adds the <code>::before</code> icon selectors. Both are 23–24 % smaller than the full kern.css only because grid and utility classes, about half that file, have no class-less equivalent.</li>
+<li><b>Break-even:</b> against the like-for-like stylesheet the larger CSS is paid back after a couple of page views per user; from then on the HTML is what scales with traffic.</li>
+<li><b>Caveat:</b> the example pages are generated and repetitive, which flatters compression; hand-written pages compress less, so real savings are probably a little higher.</li>
+</ul>
+</div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">
+<h2>Mapping used by the converter</h2>
+<p>One parent class (<code>.kern</code> on <code>&lt;body&gt;</code>) scopes everything. Components use semantic elements, native state and ARIA; variants with no semantic equivalent use small <code>data-*</code> attributes. The lean column lists only what differs from class-less.</p>
+<div class="scroll"><table><thead><tr><th>KERN (BEM)</th><th>Class-less</th><th>Lean</th></tr></thead><tbody id="mt"></tbody></table></div>
+<p class="small" style="margin-top:8px">Not converted: task list, summary, dropdown, Kopfzeile, loader, input group, grid and utility classes. Lean limitation: small/large card variants style text inside the card body, which no longer exists as an element. Generated <span id="gen"></span>.</p>
+</div></footer>
+
+<script>
+{
+const D = __DATA__;
+const $ = (id) => document.getElementById(id);
+const V = [
+  { k: 'bem', name: 'BEM', col: 'var(--s1)' },
+  { k: 'classless', name: 'Class-less', col: 'var(--s2)' },
+  { k: 'lean', name: 'Lean', col: 'var(--s3)' },
+];
+const ids = ['users','views','unit','period','mS','mM','mL','comp','cache','base'];
+const defaults = Object.fromEntries(ids.map((i) => [i, $(i).value]));
+try { const s = JSON.parse(localStorage.getItem('kern-cmp') || 'null'); if (s) ids.forEach((i) => { const el = $(i); if (s[i] == null) return; if (el.tagName === 'SELECT' && ![...el.options].some((o) => o.value === String(s[i]))) return; el.value = s[i]; }); } catch (e) {}
+
+const fmtB = (b) => { const a = Math.abs(b), u = ['B','KB','MB','GB','TB','PB']; let i = 0, v = a; while (v >= 1000 && i < u.length - 1) { v /= 1000; i++; } return (b < 0 ? '−' : '') + (v >= 100 || i === 0 ? Math.round(v) : v.toFixed(1)) + ' ' + u[i]; };
+const fmtN = (n) => Math.round(n).toLocaleString('en');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const signed = (d) => (d >= 0 ? '−' : '+') + fmtB(Math.abs(d));
+
+$('legend').innerHTML = V.map((s) => `<span><i style="background:${s.col}"></i>${s.name}</span>`).join('');
+
+function model() {
+  const g = (i) => $(i).value;
+  const U = Math.max(0, +g('users') || 0), n = Math.max(0, +g('views') || 0), unit = +g('unit'), active = +g('period');
+  const comp = g('comp');
+  let mix = [+g('mS') || 0, +g('mM') || 0, +g('mL') || 0]; const ms = mix.reduce((a, b) => a + b, 0) || 1; mix = mix.map((m) => m / ms);
+  const html = (v) => ['short','medium','long'].reduce((s, p, i) => s + mix[i] * D.pages[p][v][comp], 0);
+  const css = { bem: D.css[g('base')][comp], classless: D.css.classless[comp], lean: D.css.lean[comp] };
+  const h = Object.fromEntries(V.map((s) => [s.k, html(s.k)]));
+  const perMin = n / unit;                                 // views per user per minute
+  const dayViews = perMin * Math.min(active, 1440);
+  const ttl = +g('cache');                                  // CSS cache lifetime in minutes, 0 = no cache
+  const cached = ttl > 0;
+  const share = cached ? 1440 / ttl : 0;                   // CSS downloads per user on an average day
+  // bytes for one user on an average day with v views: the day's share of CSS downloads + HTML
+  const user = (k, v) => (cached ? (v > 0 ? share * css[k] : 0) : v * css[k]) + v * h[k];
+  // a time window in minutes, steady-state traffic; views capped by active minutes per day
+  const win = (mins) => {
+    const days = mins / 1440;
+    const v = perMin * (mins >= 1440 ? active * days : Math.min(mins, active)); // views per user in the window
+    // CSS downloads per user: the daily share, spread over the active hours like the views
+    const loads = cached ? Math.min(v, share * (mins >= 1440 ? days : Math.min(mins, active) / active)) : v;
+    return Object.assign({ v: v * U }, Object.fromEntries(V.map((s) => [s.k, U * (loads * css[s.k] + v * h[s.k])])));
+  };
+  // views per user until variant k transfers less than BEM
+  const breakEven = (k) => {
+    const dh = h.bem - h[k], dc = css[k] - css.bem;
+    if (!cached) return dh - dc > 0 ? '1' : 'never';
+    return dc <= 0 ? '1' : dh > 0 ? String(Math.max(1, Math.ceil(share * dc / dh))) : 'never';
+  };
+  return { dayViews, css, h, user, win, breakEven };
+}
+
+let M;
+function render() {
+  M = model();
+  try { localStorage.setItem('kern-cmp', JSON.stringify(Object.fromEntries(ids.map((i) => [i, $(i).value])))); } catch (e) {}
+  const day = M.win(1440);
+  const d = (k) => day.bem - day[k], pct = (k) => (day.bem ? d(k) / day.bem * 100 : 0);
+  const fp = (x) => (x >= 0 ? '' : '−') + Math.abs(x).toFixed(1) + ' %';
+  const cls = (x) => (x >= 0 ? 'pos' : 'neg');
+  $('kpis').innerHTML = `
+    <div class="kpi"><b class="${cls(d('lean'))}">${fmtB(Math.abs(d('lean')))}</b><span>${d('lean') >= 0 ? 'saved' : 'extra'} per day by lean</span><span>class-less: <em>${fmtB(Math.abs(d('classless')))}</em></span></div>
+    <div class="kpi"><b class="${cls(pct('lean'))}">${fp(pct('lean'))}</b><span>less data with lean</span><span>class-less: <em>${fp(pct('classless'))}</em></span></div>
+    <div class="kpi"><b>${M.breakEven('lean')}</b><span>views per user and day until lean is ahead</span><span>class-less: <em>${M.breakEven('classless')}</em></span></div>`;
+  const rows = [['1 minute', 1], ['1 hour', 60], ['1 day', 1440], ['30 days', 43200]];
+  $('tt').tBodies[0].innerHTML = rows.map(([l, m]) => { const w = M.win(m);
+    const cell = (k) => `<td class="n">${fmtB(w[k])}<br><span class="small ${cls(w.bem - w[k])}">(${signed(w.bem - w[k])})</span></td>`;
+    return `<tr><td>${l}</td><td class="n">${fmtN(w.v)}</td><td class="n">${fmtB(w.bem)}</td>${cell('classless')}${cell('lean')}</tr>`; }).join('');
+  draw();
+}
+
+const svg = $('svg'), fig = $('fig'), tip = $('tip');
+function draw() {
+  if (!M) return;
+  const W = fig.clientWidth, H = fig.clientHeight, m = { l: 64, r: W < 520 ? 16 : 96, t: 12, b: 44 };
+  const maxV = Math.max(5, Math.ceil(Math.min(M.dayViews || 10, 200)));
+  const step = (mx, k) => { const r = mx / k, p = 10 ** Math.floor(Math.log10(r)); return [1, 2, 5, 10].map((f) => f * p).find((s) => s >= r); };
+  const raw = Math.max(...V.map((s) => M.user(s.k, maxV))) || 1, ys = step(raw, 4), yMax = Math.ceil(raw / ys) * ys;
+  const x = (v) => m.l + (v - 1) / (maxV - 1) * (W - m.l - m.r), y = (b) => H - m.b - b / yMax * (H - m.t - m.b);
+  const xs = step(maxV, W < 520 ? 4 : 8);
+  let s = '';
+  for (let b = 0; b <= yMax + ys / 2; b += ys) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(b)}" y2="${y(b)}" stroke="var(--rule)"/><text x="${m.l - 8}" y="${y(b) + 4}" text-anchor="end">${fmtB(b)}</text>`;
+  for (let v = 1; v <= maxV; v = v === 1 && xs > 1 ? xs : v + xs) s += `<text x="${x(v)}" y="${H - m.b + 20}" text-anchor="middle">${v}</text>`;
+  s += `<text x="${W - m.r}" y="${H - 6}" text-anchor="end">page views per user</text>`;
+  const N = Math.min(maxV - 1, 200);
+  const pts = (k) => Array.from({ length: N + 1 }, (_, i) => { const v = 1 + i * (maxV - 1) / N; return `${x(v)},${y(M.user(k, v))}`; }).join(' ');
+  for (const sr of V) s += `<polyline points="${pts(sr.k)}" fill="none" stroke="${sr.col}" stroke-width="2"/>`;
+  if (W >= 520) { // end labels, pushed apart so they never overlap
+    const labs = V.map((sr) => ({ n: sr.name, y: y(M.user(sr.k, maxV)) + 4 })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labs.length; i++) labs[i].y = Math.max(labs[i].y, labs[i - 1].y + 16);
+    s += labs.map((l) => `<text x="${W - m.r + 6}" y="${l.y}" style="fill:var(--ink)">${l.n}</text>`).join('');
+  }
+  s += `<line id="ch" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  s += V.map((sr, i) => `<circle id="c${i}" r="4" fill="${sr.col}" stroke="var(--bg)" stroke-width="2" visibility="hidden"/>`).join('');
+  s += `<rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent" id="hit"/>`;
+  svg.innerHTML = s;
+  const hit = svg.querySelector('#hit');
+  const show = (ev) => {
+    const r = svg.getBoundingClientRect();
+    const v = Math.round(Math.max(1, Math.min(maxV, 1 + (ev.clientX - r.left - m.l) / (W - m.l - m.r) * (maxV - 1))));
+    const X = x(v), vals = V.map((sr) => M.user(sr.k, v));
+    vals.forEach((val, i) => { const e = svg.querySelector('#c' + i); e.setAttribute('cx', X); e.setAttribute('cy', y(val)); e.setAttribute('visibility', 'visible'); });
+    const ch = svg.querySelector('#ch'); ch.setAttribute('x1', X); ch.setAttribute('x2', X); ch.setAttribute('visibility', 'visible');
+    tip.innerHTML = `<b>${v} page view${v === 1 ? '' : 's'}</b>` + V.map((sr, i) => `<br>${sr.name} ${esc(fmtB(vals[i]))}${i ? ` (${esc(signed(vals[0] - vals[i]))})` : ''}`).join('');
+    tip.style.display = 'block'; const tw = tip.offsetWidth; tip.style.left = Math.min(W - tw - 4, Math.max(4, X + 12)) + 'px'; tip.style.top = m.t + 4 + 'px';
+  };
+  hit.addEventListener('pointermove', show);
+  hit.addEventListener('pointerleave', () => { tip.style.display = 'none'; ['c0','c1','c2','ch'].forEach((i) => svg.querySelector('#' + i).setAttribute('visibility', 'hidden')); });
+}
+
+const lab = { bem: 'kern-bem.min.css (full)', bemSubset: 'kern-bem-subset.min.css (like-for-like)', classless: 'kern-classless.min.css', lean: 'kern-lean.min.css' };
+const sr = Object.entries(D.css).map(([k, v]) => [lab[k], v]).concat(...['short','medium','long'].map((p) => V.map((s) => [`${p}.html · ${s.name}`, D.pages[p][s.k]])));
+$('st').tBodies[0].innerHTML = sr.map(([l, v]) => `<tr><td>${esc(l)}</td><td class="n">${fmtN(v.raw)}</td><td class="n">${fmtN(v.gzip)}</td><td class="n">${fmtN(v.brotli)}</td></tr>`).join('');
+const MAPROWS = [
+  ['.kern-btn / --secondary / --small', '<button> · data-variant="secondary" · data-size="small"', ''],
+  ['.kern-btn-wrapper', '<menu><li>…</li></menu>', '<p> holding buttons'],
+  ['.kern-card + __container/__header/__body/__footer', '<article><div><header>…<div>…<footer>', '<article><header>…<p>…<footer> (no wrappers)'],
+  ['.kern-alert--info + __header/__body', '<div role="status" data-type="info"><header><span data-icon>…', 'same, icon drawn by header::before'],
+  ['.kern-badge--success', '<mark data-type="success"><span data-icon>…', 'same, icon drawn by mark::before'],
+  ['.kern-error', '<p role="alert"><span data-icon><span>text</span></p>', '<p role="alert">text</p>, icon by ::before'],
+  ['.kern-layer.kern-level-1 (page header/footer)', '<header data-level="1"><div>…', '<header> directly under <body>'],
+  ['.kern-table__cell--numeric', '<td data-numeric> on every cell', '<table data-numeric="3 4"> once'],
+  ['.kern-heading-x-large / -large / -medium', '<h1> / <h2> / <h3>', ''],
+  ['.kern-hgroup, .kern-preline, .kern-subline', '<hgroup>, first <p>, <p> after the heading', ''],
+  ['.kern-body, .kern-hint, .kern-label', '<p>, <small>, <label>/<legend>', ''],
+  ['.kern-form-input, __input, --error', '<div> holding an input, <input>, aria-invalid="true"', ''],
+  ['.kern-accordion / .kern-details', '<details name="…"> / <details> without name', ''],
+  ['.kern-table, __header, __cell, --striped', '<table>, <th>, <td>, data-striped', ''],
+  ['.kern-description-list(-item)', '<dl>, <dl> > <div>, <dt>, <dd>', ''],
+  ['.kern-dialog, .kern-divider, .kern-progress', '<dialog>, <hr>, <div> holding a <progress>', ''],
+  ['.kern-container, .kern-row, .kern-col-*', '<main>; cards lay themselves out in an auto-fill grid', ''],
+];
+$('mt').innerHTML = MAPROWS.map(([a, b, c]) => `<tr><td><code>${esc(a)}</code></td><td><code>${esc(b)}</code></td><td>${c ? `<code>${esc(c)}</code>` : '<span class="small">as class-less</span>'}</td></tr>`).join('');
+$('gen').textContent = new Date(D.generated).toISOString().slice(0, 10);
+
+ids.forEach((i) => $(i).addEventListener('input', render));
+$('reset').addEventListener('click', () => { ids.forEach((i) => { $(i).value = defaults[i]; }); render(); });
+const ro = new ResizeObserver(draw); ro.observe(fig);
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/* Hand-written intrinsic layout that replaces KERN's grid/utility classes
+   (kern-container, kern-row, kern-col-*, kern-stack-*, …) in the class-less
+   variant. Appended by convert-classless.mjs. */
+.kern { margin: 0; }
+.kern main, .kern :is(body > header, body > footer) > div { box-sizing: border-box; width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: 1rem; }
+.kern main, .kern form { display: flex; flex-direction: column; gap: var(--kern-metric-space-large, 24px); }
+.kern div:has(> article) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 2rem; }
+.kern menu { display: flex; flex-wrap: wrap; gap: var(--kern-metric-space-small, 8px); padding: 0; margin: 0; list-style: none; }
